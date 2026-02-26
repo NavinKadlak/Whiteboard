@@ -1,5 +1,8 @@
 package com.nsk.whiteboard.ui.theme.viewModel
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
@@ -18,13 +21,12 @@ class WhiteboardViewModel : ViewModel() {
     private val undoStack = ArrayDeque<WhiteboardAction>()
     private val redoStack = ArrayDeque<WhiteboardAction>()
 
-    var isEraserMode: Boolean = false
+    var isEraserMode by mutableStateOf(false)
         private set
 
-    fun setEraserMode(enabled: Boolean) {
+    fun toggleEraser(enabled: Boolean) {
         isEraserMode = enabled
     }
-
     fun startStroke(point: Offset) {
         currentPoints.clear()
         currentPoints.add(point)

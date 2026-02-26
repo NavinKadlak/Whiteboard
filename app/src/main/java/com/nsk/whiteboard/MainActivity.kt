@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -37,11 +38,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             WhiteBoardTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding),
-                        viewModel = viewModel
-                    )
+                    Box(modifier = Modifier.padding(innerPadding)) {
+                        WhiteboardScreen(viewModel = viewModel)
+                    }
                 }
             }
         }
@@ -50,7 +49,6 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier, viewModel : WhiteboardViewModel) {
-    WhiteboardScreen(viewModel = viewModel)
 }
 
 

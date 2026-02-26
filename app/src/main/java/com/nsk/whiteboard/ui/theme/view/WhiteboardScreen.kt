@@ -23,40 +23,14 @@ fun WhiteboardScreen(viewModel: WhiteboardViewModel) {
     var currentColor by remember { mutableStateOf(Color.Black) }
     var strokeWidth by remember { mutableStateOf(8f) }
 
-    Column {
+    Box(modifier = Modifier.fillMaxSize()) {
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Button(onClick = { viewModel.undo() }) {
-            Text("Undo")
-        }
-
-            Button(onClick = { viewModel.redo() }) {
-                Text("Redo")
-            }
-            Button(onClick = {
-                viewModel.setEraserMode(false)
-            }) {
-                Text("Draw")
-            }
-
-            Button(onClick = {
-                viewModel.setEraserMode(true)
-            }) {
-                Text("Eraser")
-            }
-        }
-
+        // 🎨 Canvas
         Canvas(
             modifier = Modifier
                 .fillMaxSize()
                 .background(Color.White)
                 .pointerInput(viewModel.isEraserMode) {
-
                     detectDragGestures(
                         onDragStart = { offset ->
                             if (!viewModel.isEraserMode) {
@@ -80,20 +54,26 @@ fun WhiteboardScreen(viewModel: WhiteboardViewModel) {
                     )
                 }
         ) {
-
             strokes.forEach { stroke ->
                 drawPath(
                     path = createSmoothPath(stroke.points),
                     color = stroke.color,
-                    style = Stroke(
-                        width = stroke.width
-                    )
+                    style = Stroke(width = stroke.width)
                 )
             }
+
         }
+
+        // 🧰 Floating Toolbar
+        WhiteboardToolbar(
+            isEraser = viewModel.isEraserMode,
+            onDrawClick = { viewModel.toggleEraser(false) },
+            onEraserClick = { viewModel.toggleEraser(true) },
+            onUndoClick = { viewModel.undo() },
+            onRedoClick = { viewModel.redo() }
+        )
     }
 }
-
 fun createSmoothPath(points: List<Offset>): Path {
     return Path().apply {
 
